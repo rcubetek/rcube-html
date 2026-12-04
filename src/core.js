@@ -22,7 +22,7 @@ export {
   InputField, TextareaField, SelectField, RadioGroupField, CheckboxGroupField, SliderField, ButtonField,
   createFormActions, validateField, getFieldValue, setFieldDomValue, getFormEntries,
   collectFieldProps, childNodesOf, cloneSchema, isNodeVisible, applyMask, runAction, resolveEventProps, FIELD_TYPES,
-  findNode, validateTables,
+  findNode, validateTables, EMAIL_PATTERN, EMAIL_REGEX, isEmail,
 } from "./form";
 export { configureViewStore, viewStoreSettings, readView, saveView, clearView, hasView, clearAllViews, purgeExpiredViews, VIEW_STORE_EVENT } from "./viewStore";
 export { cleanHtml, htmlToText, isHtml, escapeHtml, richTextHtml, RICH_TEXT_TAGS } from "./richtextUtils";

@@ -30,6 +30,7 @@ const messages = {
     // {missing} = comma-separated option values that must be checked
     requiredOptions: "Please select: {missing}.",
     pattern: "Please enter a valid value.",
+    email: "Please enter a valid email address.",
     number: "Please enter a valid number.",
     numberRange: "Please enter a number between {min} and {max}.",
     numberMin: "Please enter a number of at least {min}.",

@@ -16,6 +16,7 @@ const messages = {
     requiredChoice: "Seleccione una opción.",
     requiredOptions: "Seleccione: {missing}.",
     pattern: "Introduzca un valor válido.",
+    email: "Introduzca un correo electrónico válido.",
     number: "Introduzca un número válido.",
     numberRange: "Introduzca un número entre {min} y {max}.",
     numberMin: "Introduzca un número de al menos {min}.",

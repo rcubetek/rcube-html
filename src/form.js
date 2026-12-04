@@ -14,6 +14,15 @@ import {
   ancestorIds, findTreeNode, initiallyExpanded, insertTreeNode, isBranch, mapTreeNode, moveTreeNode, removeTreeNode, walkTree,
 } from "./treeUtils";
 
+/**
+ * A valid email address: before the @ letters, digits and . _ % + ' - (not starting with a dot, no two dots in a row);
+ * after it, domain labels of letters, digits and hyphens and a letters-only ending of 2+ ("a@b.co", not "a@b.c$").
+ * EMAIL_PATTERN is the same rule for a schema "pattern" / the HTML pattern attribute.
+ */
+export const EMAIL_PATTERN = String.raw`(?!\.)(?!.*\.\.)(?!.*\.@)[A-Za-z0-9._%+'\-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}`;
+export const EMAIL_REGEX = new RegExp(`^(?:${EMAIL_PATTERN})$`);
+export const isEmail = (value) => typeof value === 'string' && value.length <= 254 && EMAIL_REGEX.test(value.trim());
+
 // Field wrapper spacing: rc-mb-3 unless the schema's className sets its own margin ("rc-mb-0" in table cells; Bootstrap's "mb-0" too)
 const withSpacing = (className = '') => (/(^|\s)(rc-)?(m|mb|my)-(\d|auto)(\s|$)/.test(className) ? className : `rc-mb-3 ${className}`.trim());
 
@@ -636,6 +645,12 @@ export const validateField = (el, fieldProps = {}, t = defaultTranslator) => {
     if (missing.length) {
       return fieldProps.requiredOptionsMessage || t('validation.requiredOptions', { missing: missing.join(', ') });
     }
+  }
+
+  // Email fields: a real address shape (name@domain.tld: letters, digits and . _ % + ' - before the @; a domain of
+  // letters, digits and hyphens with a letters-only ending), checked even without a schema "pattern"
+  if (value && typeof value === 'string' && el.type === 'email' && !EMAIL_REGEX.test(value)) {
+    return fieldProps.emailMessage || fieldProps.patternMessage || t('validation.email');
   }
 
   // Format: schema "pattern" must match the whole value (same semantics as the HTML pattern attribute)
